@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Performance Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        .header .info-box {
+            background: #f0f4ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: left;
+        }
+        
+        .info-box p {
+            color: #555;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f9fafb;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .section-title {
+            color: #667eea;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .question-label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        
+        .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .radio-option:hover,
+        .checkbox-option:hover {
+            background: #f0f4ff;
+        }
+        
+        .help-text {
+            font-size: 13px;
+            color: #777;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .consent-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .consent-box label {
+            display: flex;
+            align-items: start;
+            cursor: pointer;
+        }
+        
+        .consent-box input {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Student Academic Performance Survey</h1>
+            <p class="subtitle">Research Study on Predictive Modeling of Student Success</p>
+            <div class="info-box">
+                <p><strong>Purpose:</strong> This survey collects data to develop predictive models for identifying factors that influence student academic performance.</p>
+                <p><strong>Time Required:</strong> Approximately 10-15 minutes</p>
+                <p><strong>Confidentiality:</strong> All responses are anonymous and will be used solely for research purposes.</p>
+                <p><strong>Contact:</strong> research@university.edu | IRB Approval #2024-EDU-001</p>
+            </div>
+        </div>
+
+        <form id="surveyForm">
+            <!-- SECTION A: DEMOGRAPHIC INFORMATION -->
+            <div class="section">
+                <div class="section-title">Section A: Demographic Information</div>
+                
+                <div class="question">
+                    <label class="question-label">A1. Student ID Number <span class="required">*</span></label>
+                    <input type="text" name="student_id" required placeholder="e.g., STU20241234">
+                    <p class="help-text">Your ID will be anonymized after data collection</p>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">A2. Email Address <span class="required">*</span></label>
+                    <input type="email" name="email" required placeholder="your.email@university.edu">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">A3. Age <span class="required">*</span></label>
+                    <input type="number" name="age" min="17" max="60" required placeholder="e.g., 20">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">A4. Gender <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="male" required> Male
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="female"> Female
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="other"> Prefer not to say
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">A5. Current Year of Study <span class="required">*</span></label>
+                    <select name="year_of_study" required>
+                        <option value="">-- Select --</option>
+                        <option value="1">First Year</option>
+                        <option value="2">Second Year</option>
+                        <option value="3">Third Year</option>
+                        <option value="4">Fourth Year</option>
+                        <option value="5">Fifth Year or Above</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">A6. Faculty/Department <span class="required">*</span></label>
+                    <select name="faculty" required>
+                        <option value="">-- Select --</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="business">Business Administration</option>
+                        <option value="sciences">Natural Sciences</option>
+                        <option value="humanities">Humanities & Social Sciences</option>
+                        <option value="medicine">Health Sciences/Medicine</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">A7. Residential Status <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="residential_status" value="on_campus" required> Living on campus (dormitory)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="residential_status" value="off_campus"> Living off-campus (rented accommodation)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="residential_status" value="with_family"> Living with family
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION B: ACADEMIC BACKGROUND -->
+            <div class="section">
+                <div class="section-title">Section B: Academic Background</div>
+
+                <div class="question">
+                    <label class="question-label">B1. High School GPA (on 4.0 scale) <span class="required">*</span></label>
+                    <input type="number" name="hs_gpa" min="0" max="4" step="0.01" required placeholder="e.g., 3.75">
+                    <p class="help-text">If your GPA was on a different scale, please convert to 4.0 scale</p>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">B2. University Entrance Exam Score (0-100) <span class="required">*</span></label>
+                    <input type="number" name="entrance_score" min="0" max="100" required placeholder="e.g., 85">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">B3. First Semester University GPA (on 4.0 scale) <span class="required">*</span></label>
+                    <input type="number" name="first_sem_gpa" min="0" max="4" step="0.01" required placeholder="e.g., 3.20">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">B4. Current Cumulative GPA (CGPA) <span class="required">*</span></label>
+                    <input type="number" name="current_cgpa" min="0" max="4" step="0.01" required placeholder="e.g., 3.45">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">B5. Total Number of Courses Failed (if any)</label>
+                    <input type="number" name="failed_courses" min="0" max="20" value="0" placeholder="0">
+                </div>
+            </div>
+
+            <!-- SECTION C: STUDY HABITS & ENGAGEMENT -->
+            <div class="section">
+                <div class="section-title">Section C: Study Habits & Academic Engagement</div>
+
+                <div class="question">
+                    <label class="question-label">C1. Average Class Attendance Rate (%) <span class="required">*</span></label>
+                    <input type="number" name="attendance_rate" min="0" max="100" required placeholder="e.g., 85">
+                    <p class="help-text">Estimate the percentage of classes you attend regularly</p>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">C2. Average Weekly Study Hours (outside class) <span class="required">*</span></label>
+                    <input type="number" name="study_hours" min="0" max="80" required placeholder="e.g., 15">
+                    <p class="help-text">Include homework, assignments, reading, and exam preparation</p>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">C3. Library Visits per Month <span class="required">*</span></label>
+                    <input type="number" name="library_visits" min="0" max="100" required placeholder="e.g., 8">
+                </div>
+
+                <div class="question">
+                    <label class="question-label">C4. Online Learning Platform Engagement <span class="required">*</span></label>
+                    <select name="lms_engagement" required>
+                        <option value="">-- Select --</option>
+                        <option value="1">Very Low (rarely login, <1x per week)</option>
+                        <option value="2">Low (occasional login, 1-2x per week)</option>
+                        <option value="3">Moderate (regular login, 3-4x per week)</option>
+                        <option value="4">High (frequent login, 5-6x per week)</option>
+                        <option value="5">Very High (daily login, active participation)</option>
+                    </select>
+                    <p class="help-text">Consider frequency of LMS logins, resource downloads, forum posts</p>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">C5. Participation in Extra-curricular Activities <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="extracurricular" value="yes" required> Yes (clubs, sports, student organizations)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="extracurricular" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">C6. Academic Advising Sessions Attended (per year) <span class="required">*</span></label>
+                    <input type="number" name="advising_sessions" min="0" max="50" required placeholder="e.g., 3">
+                </div>
+            </div>
+
+            <!-- SECTION D: SOCIOECONOMIC FACTORS -->
+            <div class="section">
+                <div class="section-title">Section D: Socioeconomic Background</div>
+
+                <div class="question">
+                    <label class="question-label">D1. Highest Level of Parental Education <span class="required">*</span></label>
+                    <select name="parental_education" required>
+                        <option value="">-- Select --</option>
+                        <option value="1">No formal education</option>
+                        <option value="2">Primary education (elementary school)</option>
+                        <option value="3">Secondary education (high school)</option>
+                        <option value="4">Bachelor's degree</option>
+                        <option value="5">Graduate degree (Master's/PhD)</option>
+                    </select>
+                    <p class="help-text">Select the highest level achieved by either parent</p>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">D2. Family Monthly Income <span class="required">*</span></label>
+                    <select name="family_income" required>
+                        <option value="">-- Select --</option>
+                        <option value="1">Below $500 (Low income)</option>
+                        <option value="2">$500 - $1,500 (Lower-middle income)</option>
+                        <option value="3">$1,500 - $3,000 (Middle income)</option>
+                        <option value="4">$3,000 - $5,000 (Upper-middle income)</option>
+                        <option value="5">Above $5,000 (High income)</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">D3. Employment Status During Studies <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="employment" value="not_working" required> Not working
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="employment" value="part_time"> Part-time employment (<20 hours/week)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="employment" value="full_time"> Full-time employment (≥20 hours/week)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">D4. Financial Aid/Scholarship Status <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="financial_aid" value="yes" required> Yes (receiving financial aid/scholarship)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="financial_aid" value="no"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label class="question-label">D5. Access to Learning Resources <span class="required">*</span></label>
+                    <select name="learning_resources" required>
+                        <option value="">-- Select --</option>
+                        <option value="1">Very Limited (no computer/internet at home)</option>
+                        <option value="2">Limited (shared computer, unreliable internet)</option>
+                        <option value="3">Moderate (personal computer, basic internet)</option>
+                        <option value="4">Good (laptop, high-speed internet, textbooks)</option>
+                        <option value="5">Excellent (multiple devices, premium resources, study space)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- CONSENT AND SUBMISSION -->
+            <div class="consent-box">
+                <label>
+                    <input type="checkbox" name="consent" required>
+                    <span><strong>Informed Consent:</strong> I confirm that I am 18 years or older, have read the study information above, understand that my participation is voluntary, and consent to my anonymized data being used for this research study. I understand I can withdraw at any time by contacting the research team.</span>
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Survey</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            // In a real implementation, this would send data to a server
+            console.log('Survey Data:', data);
+            
+            // Show confirmation
+            alert('Thank you for completing the survey! Your responses have been recorded.\n\nYour contribution will help improve academic support services for students.');
+            
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>
